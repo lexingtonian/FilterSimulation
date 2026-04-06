@@ -1,0 +1,75 @@
+//
+//  Read.me
+//  Filter Simulation
+//
+//  Created by Ari Jaaksi on 24.6.2025.
+//
+
+Certainly! Here's a ready-to-paste `README.md` for your Xcode project. You can drop this file into the root of your app directory or add it directly to your project navigator in Xcode for quick reference.
+
+---
+
+```markdown
+# 🎞️ B&W Filter Simulator
+
+An iOS app that simulates classic black & white photography using digital color filters. Inspired by traditional color gel filters used on film cameras, this app lets you apply live color-based tonal shifts that mimic red, yellow, green, blue, and orange filters.
+
+## 🚀 Features
+
+- Live camera image preview in full screen
+- Apply optical color filters that affect grayscale rendering
+- Realistic tonal response using color vector similarity
+- Custom Core Image kernel with per-filter brightness control
+- Responsive two-row filter selector with visual color cues
+- Landscape and portrait layout support
+
+## 🎨 Filter Simulation
+
+Each filter lightens areas in the image containing more of that color. The simulation uses:
+
+- **Dot product** of pixel color vs. filter RGB vector
+- **Smoothstep weighting** for natural falloff
+- **Brightness factor** for artistic control per filter
+
+## 🔧 Filter Enum (FilterColor)
+
+```swift
+enum FilterColor: String, CaseIterable {
+    case none, red, green, blue, yellow, orange
+
+    var rgb: SIMD3<Float> { ... }
+    var color: Color { ... }
+    var brightnessFactor: Float { ... }
+}
+```
+
+## 🧪 CIColorKernel Shader
+
+```glsl
+float similarity = dot(normalize(pixelRGB), normalize(filterColor));
+float luminance = dot(pixelRGB, vec3(0.299, 0.587, 0.114));
+float filteredValue = luminance * similarity * brightnessBoost;
+```
+
+## 💡 UI Highlights
+
+- Colored buttons match filter tone
+- Selected filter button brightens
+- Layout capped for visibility in landscape mode
+- `WrapStack` available for future responsive layout
+
+## 📦 App Icon
+
+- Uses 1024×1024 PNG for App Store
+- Rounded corners handled automatically by iOS
+
+## 📸 Coming Soon Ideas
+
+- Adjustable filter strength via slider
+- Side-by-side color vs. B&W preview
+- Save processed image to photo library
+```
+
+---
+
+Let me know if you want me to generate the `WrapStack.swift` documentation or add a code example on how to use `applyFilter()` with `CameraViewModel`. Or I can prep this as a Copilot Page next, so you always have it close at hand.
